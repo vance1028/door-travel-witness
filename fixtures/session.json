@@ -1,0 +1,196 @@
+{
+  "parameters": {
+    "kit": {
+      "count": 1,
+      "slot": [
+        20,
+        46
+      ],
+      "mount": 4,
+      "pair": 15,
+      "one": 14
+    },
+    "set": {
+      "east": [
+        "a1",
+        "a2"
+      ],
+      "new": "b9",
+      "verified": [
+        "a1"
+      ]
+    },
+    "rebound": {
+      "min": [
+        0,
+        0.8
+      ],
+      "observationMs": 350
+    },
+    "handoff": {
+      "at": 43,
+      "acceptPart": true,
+      "lateUntil": 57
+    },
+    "limits": {
+      "pairedTrialRequires": [
+        "a1",
+        "a2"
+      ],
+      "standaloneRequires": [
+        "b9"
+      ],
+      "maxCloseUnknownMs": 350
+    },
+    "alternatives": {
+      "freeFrom": 20,
+      "pairedDuration": 19,
+      "singleDuration": 18,
+      "declaredGap": [
+        0.4,
+        1.4
+      ]
+    },
+    "receiveAt": 43
+  },
+  "devices": [
+    {
+      "id": "legacy",
+      "mode": "line",
+      "boot": 2,
+      "history": 5,
+      "receipts": 1
+    },
+    {
+      "id": "modern",
+      "mode": "binary",
+      "boot": 3,
+      "history": 6,
+      "receipts": 2
+    },
+    {
+      "id": "hinge",
+      "mode": "udp",
+      "boot": 4,
+      "history": 7,
+      "receipts": 3
+    },
+    {
+      "id": "gap",
+      "mode": "line",
+      "boot": 5,
+      "history": 5,
+      "receipts": 1
+    },
+    {
+      "id": "handover",
+      "mode": "binary",
+      "boot": 6,
+      "history": 6,
+      "receipts": 2
+    }
+  ],
+  "events": [
+    [
+      3,
+      "hinge",
+      "mount",
+      {
+        "leaf": "a2",
+        "hinge": "right",
+        "physicalAt": 3
+      }
+    ],
+    [
+      6,
+      "legacy",
+      "contact",
+      {
+        "leaf": "a2",
+        "boot": 6,
+        "count": 65535,
+        "engaged": true,
+        "at": 6
+      }
+    ],
+    [
+      7,
+      "legacy",
+      "contact",
+      {
+        "leaf": "a2",
+        "boot": 6,
+        "count": 0,
+        "engaged": false,
+        "at": 7
+      }
+    ],
+    [
+      11,
+      "modern",
+      "angle",
+      {
+        "leaf": "b9",
+        "boot": 2,
+        "run": "q6",
+        "deg": 2.8,
+        "direction": "return",
+        "at": 11
+      }
+    ],
+    [
+      15,
+      "gap",
+      "gap",
+      {
+        "kit": "uk2",
+        "leaf": "a2",
+        "run": "q4",
+        "range": [
+          0.4,
+          1.4
+        ],
+        "physicalAt": 15
+      }
+    ],
+    [
+      18,
+      "handover",
+      "handover",
+      {
+        "team": "y2",
+        "leaf": "a1",
+        "ticket": "h2",
+        "stage": "received"
+      }
+    ],
+    [
+      24,
+      "modern",
+      "angle",
+      {
+        "leaf": "a2",
+        "boot": 2,
+        "run": "q4",
+        "deg": 1.2,
+        "direction": "rebound",
+        "at": 24
+      }
+    ],
+    [
+      29,
+      "gap",
+      "gap",
+      {
+        "kit": "uk2",
+        "leaf": "b9",
+        "run": "q6",
+        "range": [
+          0.6,
+          0.9
+        ],
+        "physicalAt": 29
+      }
+    ]
+  ]
+}
