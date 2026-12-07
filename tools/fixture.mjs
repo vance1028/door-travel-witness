@@ -161,6 +161,24 @@ export async function createBench(fixture) {
       send({ type: 'commands', commands: seenCommands });
       return;
     }
+    if (op === 'reset-bench') {
+      // 把台架整体回到初始代次：时钟/游标归零，各设备 boot 恢复 profile、
+      // 缓存/收据/在线状态复位并断开既有链路（网关会重连）。供工单“重置”使用。
+      sceneTime = 0;
+      cursor = 0;
+      for (const profile of fixture.devices) {
+        const state = devices.get(profile.id);
+        state.boot = profile.boot;
+        state.index = 0;
+        state.cache.length = 0;
+        state.receipts.clear();
+        state.online = true;
+        state.cutResponse = false;
+        state.connection.disconnect();
+      }
+      send({ type: 'control', op, reset: true });
+      return;
+    }
     const state = devices.get(device);
     if (!state) {
       send({ type: 'unknown-device' });

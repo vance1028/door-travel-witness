@@ -1,0 +1,2958 @@
+{
+  "id": "WO-FLOOR-001",
+  "floor": "空置模拟楼层 · 本地合成验收台",
+  "createdAt": "2026-12-07T04:39:02.288Z",
+  "sceneClock": 80,
+  "claim": {
+    "team": "下一班验收组",
+    "operator": "夜班验收员·林",
+    "atTick": 43,
+    "at": "2026-12-07T04:39:02.290Z",
+    "acceptPart": true
+  },
+  "addresses": {
+    "controller": 41473,
+    "devices": {
+      "legacy": {
+        "mode": "line",
+        "port": 33855
+      },
+      "modern": {
+        "mode": "binary",
+        "port": 37989
+      },
+      "hinge": {
+        "mode": "udp",
+        "port": 49861
+      },
+      "gap": {
+        "mode": "line",
+        "port": 38283
+      },
+      "handover": {
+        "mode": "binary",
+        "port": 35725
+      }
+    }
+  },
+  "leaves": {
+    "a1": {
+      "id": "a1",
+      "setId": "east",
+      "role": "东组相邻左门",
+      "side": "left",
+      "mount": {
+        "hinge": "left",
+        "sourceDevice": "hinge",
+        "transportBoot": 4,
+        "sceneAt": 44,
+        "evidenceId": "hinge#b4#i2"
+      },
+      "installRevision": 0,
+      "status": "signed-off",
+      "signoff": {
+        "ticket": "h2",
+        "team": "y2",
+        "stage": "received",
+        "atScene": 18,
+        "sourceDevice": "handover",
+        "evidenceId": "handover#b6#i1"
+      },
+      "acceptance": null,
+      "latestGrade": null,
+      "directives": [],
+      "witnessedAttempt": "PAIR-TRIAL-001"
+    },
+    "a2": {
+      "id": "a2",
+      "setId": "east",
+      "role": "东组相邻右门",
+      "side": "right",
+      "mount": {
+        "hinge": "right",
+        "sourceDevice": "hinge",
+        "transportBoot": 4,
+        "sceneAt": 3,
+        "evidenceId": "hinge#b4#i1"
+      },
+      "installRevision": 0,
+      "status": "accepted",
+      "signoff": null,
+      "acceptance": {
+        "kind": "fresh-paired-evidence",
+        "trialNo": "TRIAL-001",
+        "attemptId": "PAIR-TRIAL-001",
+        "reviewId": "RV-001",
+        "basis": [
+          "安装方向来自 hinge/right",
+          "角度曲线末段稳定 380ms（阈值容差 0.2°）",
+          "门缝细测区间 0.5~0.8mm（宽 0.3）",
+          "磁接点吸合 1 次（仅阶段旁证）"
+        ],
+        "at": "2026-12-07T04:39:02.601Z"
+      },
+      "latestGrade": "fine",
+      "directives": [
+        {
+          "id": "DIR-a2-D6NK47",
+          "leaf": "a2",
+          "code": "PAIRED_DIRECTED_RETEST",
+          "target": "东组 a1+a2 同一合门序列；历史异常 run=q4（angle rebound 1.2° ≥ 0.8°，gap [0.4,1.4] 宽区间，contact 65535→0 循环回绕）",
+          "direction": "right-hinge（hinge 设备 mount@scene3 回读 right），east 顺序第二位，与左门 a1 相邻",
+          "reason": "磁合吸合不是最终停位证据；q4 出现到位前材料回弹且门缝过宽，单测到位不能排除合测先后干涉。",
+          "required": "带同步开始时间的合门复验：两路命令同一 attempt、独立 angle/gap 回读、角度末段稳定 ≥350ms、细门缝区间，并出成组复核。",
+          "open": false,
+          "createdAt": "2026-12-07T04:39:02.290Z",
+          "closedAt": "2026-12-07T04:39:02.601Z",
+          "closedBy": "RV-001"
+        }
+      ]
+    },
+    "b9": {
+      "id": "b9",
+      "setId": "new",
+      "role": "另一个新装独立门",
+      "side": "left",
+      "mount": {
+        "hinge": "left",
+        "sourceDevice": "hinge",
+        "transportBoot": 4,
+        "sceneAt": 66,
+        "evidenceId": "hinge#b4#i3"
+      },
+      "installRevision": 0,
+      "status": "accepted",
+      "signoff": null,
+      "acceptance": {
+        "kind": "fine-stop-stability",
+        "trialNo": "TRIAL-002",
+        "attemptId": "SINGLE-TRIAL-002",
+        "basis": [
+          "安装方向来自 hinge/left",
+          "角度曲线末段稳定 660ms（阈值容差 0.2°）",
+          "门缝细测区间 0.58~0.7mm（宽 0.12）"
+        ],
+        "at": "2026-12-07T04:39:02.841Z"
+      },
+      "latestGrade": "fine",
+      "directives": [
+        {
+          "id": "DIR-b9-F7SGXS",
+          "leaf": "b9",
+          "code": "FINE_STOP_CHECK",
+          "target": "新装机 b9；历史初步 run=q6（angle return 2.8° 单点，gap [0.6,0.9]）",
+          "direction": "以新 mount 来件确定的铰链支持方向为准，角度回程须与窄门缝相符",
+          "reason": "q6 只有单点角度与单次区间，未做 observationMs=350 的停稳核对，也缺独立安装方向。",
+          "required": "用唯一便携套件 uk2 贴门缝做更细单门停稳核对：密角度曲线 + 末段稳定 ≥350ms + 多条细门缝。",
+          "open": false,
+          "createdAt": "2026-12-07T04:39:02.290Z",
+          "closedAt": "2026-12-07T04:39:02.841Z",
+          "closedBy": "SINGLE-TRIAL-002"
+        }
+      ]
+    }
+  },
+  "attempts": {
+    "PAIR-TRIAL-001": {
+      "id": "PAIR-TRIAL-001",
+      "trialNo": "TRIAL-001",
+      "kind": "paired-close",
+      "setId": "east",
+      "scenario": "clean",
+      "targets": [
+        "a2"
+      ],
+      "participants": [
+        "a1",
+        "a2"
+      ],
+      "status": "completed",
+      "createdAt": "2026-12-07T04:39:02.291Z",
+      "sceneStartTick": 45,
+      "sceneEndTick": 64,
+      "baseMs": 3100000,
+      "revisions": {
+        "a1": 0,
+        "a2": 0
+      },
+      "commands": [
+        {
+          "id": "cmd-PAIR-TRIAL-001-a1",
+          "leaf": "a1",
+          "device": "legacy",
+          "sentTick": 45,
+          "sentAtMs": 3100000,
+          "receiptType": "received",
+          "receiptBoot": 2,
+          "receiptAtScene": 45,
+          "error": null,
+          "status": "received"
+        },
+        {
+          "id": "cmd-PAIR-TRIAL-001-a2",
+          "leaf": "a2",
+          "device": "legacy",
+          "sentTick": 46,
+          "sentAtMs": 3100120,
+          "receiptType": "received",
+          "receiptBoot": 2,
+          "receiptAtScene": 46,
+          "error": null,
+          "status": "received"
+        }
+      ],
+      "stages": [
+        {
+          "device": "legacy",
+          "kind": "contact",
+          "leaf": "a1",
+          "atTick": 46,
+          "fieldAt": 3100430
+        },
+        {
+          "device": "modern",
+          "kind": "angle",
+          "leaf": "a1",
+          "atTick": 47,
+          "fieldAt": 3100120
+        },
+        {
+          "device": "modern",
+          "kind": "angle",
+          "leaf": "a1",
+          "atTick": 48,
+          "fieldAt": 3100260
+        },
+        {
+          "device": "modern",
+          "kind": "angle",
+          "leaf": "a1",
+          "atTick": 49,
+          "fieldAt": 3100400
+        },
+        {
+          "device": "modern",
+          "kind": "angle",
+          "leaf": "a1",
+          "atTick": 50,
+          "fieldAt": 3100560
+        },
+        {
+          "device": "modern",
+          "kind": "angle",
+          "leaf": "a1",
+          "atTick": 51,
+          "fieldAt": 3100720
+        },
+        {
+          "device": "modern",
+          "kind": "angle",
+          "leaf": "a1",
+          "atTick": 52,
+          "fieldAt": 3100900
+        },
+        {
+          "device": "modern",
+          "kind": "angle",
+          "leaf": "a1",
+          "atTick": 53,
+          "fieldAt": 3101100
+        },
+        {
+          "device": "gap",
+          "kind": "gap",
+          "leaf": "a1",
+          "atTick": 54,
+          "fieldAt": 3101200
+        },
+        {
+          "device": "legacy",
+          "kind": "contact",
+          "leaf": "a2",
+          "atTick": 55,
+          "fieldAt": 3100630
+        },
+        {
+          "device": "modern",
+          "kind": "angle",
+          "leaf": "a2",
+          "atTick": 56,
+          "fieldAt": 3100320
+        },
+        {
+          "device": "modern",
+          "kind": "angle",
+          "leaf": "a2",
+          "atTick": 57,
+          "fieldAt": 3100460
+        },
+        {
+          "device": "modern",
+          "kind": "angle",
+          "leaf": "a2",
+          "atTick": 58,
+          "fieldAt": 3100600
+        },
+        {
+          "device": "modern",
+          "kind": "angle",
+          "leaf": "a2",
+          "atTick": 59,
+          "fieldAt": 3100760
+        },
+        {
+          "device": "modern",
+          "kind": "angle",
+          "leaf": "a2",
+          "atTick": 60,
+          "fieldAt": 3100920
+        },
+        {
+          "device": "modern",
+          "kind": "angle",
+          "leaf": "a2",
+          "atTick": 61,
+          "fieldAt": 3101100
+        },
+        {
+          "device": "modern",
+          "kind": "angle",
+          "leaf": "a2",
+          "atTick": 62,
+          "fieldAt": 3101300
+        },
+        {
+          "device": "gap",
+          "kind": "gap",
+          "leaf": "a2",
+          "atTick": 63,
+          "fieldAt": 3101400
+        }
+      ],
+      "starts": [
+        {
+          "leaf": "a1",
+          "startMs": 3100000
+        },
+        {
+          "leaf": "a2",
+          "startMs": 3100120
+        }
+      ],
+      "leafEvaluations": {
+        "a1": {
+          "leaf": "a1",
+          "accepted": true,
+          "finalPositionProven": true,
+          "blockers": [],
+          "warnings": [],
+          "contact": {
+            "all": [
+              {
+                "uid": "ev-k-yotp1",
+                "id": "legacy#b2#i3",
+                "sourceDevice": "legacy",
+                "transportBoot": 2,
+                "index": 3,
+                "sceneAt": 46,
+                "kind": "contact",
+                "leaf": "a1",
+                "run": null,
+                "kit": null,
+                "fieldBoot": 6,
+                "count": 11,
+                "direction": null,
+                "deg": null,
+                "engaged": true,
+                "hinge": null,
+                "range": null,
+                "team": null,
+                "ticket": null,
+                "stage": null,
+                "fieldMs": 3100430,
+                "physicalMs": null,
+                "raw": {
+                  "leaf": "a1",
+                  "boot": 6,
+                  "count": 11,
+                  "engaged": true,
+                  "at": 3100430
+                },
+                "receivedAt": null,
+                "storeKey": "ep-mxcs693k-n5kj2::legacy#b2#i3",
+                "cycleKey": "6:11",
+                "cycleReused": false,
+                "countWrap": false
+              }
+            ],
+            "engagedMoments": [
+              {
+                "id": "legacy#b2#i3",
+                "atMs": 3100430,
+                "count": 11,
+                "boot": 2
+              }
+            ],
+            "dropMoments": [],
+            "firstEngagedAtMs": 3100430,
+            "lastEngagedAtMs": 3100430,
+            "persisted": true,
+            "falsePassRisk": false
+          },
+          "waveform": {
+            "samples": [
+              {
+                "id": "modern#b3#i3",
+                "atMs": 3100120,
+                "deg": 6,
+                "direction": "return",
+                "run": "PAIR-TRIAL-001"
+              },
+              {
+                "id": "modern#b3#i4",
+                "atMs": 3100260,
+                "deg": 3.4,
+                "direction": "return",
+                "run": "PAIR-TRIAL-001"
+              },
+              {
+                "id": "modern#b3#i5",
+                "atMs": 3100400,
+                "deg": 1.5,
+                "direction": "return",
+                "run": "PAIR-TRIAL-001"
+              },
+              {
+                "id": "modern#b3#i6",
+                "atMs": 3100560,
+                "deg": 0.5,
+                "direction": "return",
+                "run": "PAIR-TRIAL-001"
+              },
+              {
+                "id": "modern#b3#i7",
+                "atMs": 3100720,
+                "deg": 0.12,
+                "direction": "return",
+                "run": "PAIR-TRIAL-001"
+              },
+              {
+                "id": "modern#b3#i8",
+                "atMs": 3100900,
+                "deg": 0,
+                "direction": "return",
+                "run": "PAIR-TRIAL-001"
+              },
+              {
+                "id": "modern#b3#i9",
+                "atMs": 3101100,
+                "deg": 0,
+                "direction": "return",
+                "run": "PAIR-TRIAL-001"
+              }
+            ],
+            "materialRebounds": [],
+            "lastReboundAtMs": null,
+            "terminalDeg": 0,
+            "stableForMs": 380,
+            "observationMs": 350,
+            "settleEpsDeg": 0.2,
+            "settled": true,
+            "sufficient": true
+          },
+          "gap": {
+            "readings": [
+              {
+                "id": "gap#b5#i3",
+                "kit": "uk2",
+                "leaf": "a1",
+                "run": "PAIR-TRIAL-001",
+                "atMs": 3101200,
+                "range": [
+                  0.52,
+                  0.78
+                ],
+                "width": 0.26,
+                "withinDeclared": true,
+                "grade": "fine",
+                "sourceDevice": "gap"
+              }
+            ],
+            "best": {
+              "id": "gap#b5#i3",
+              "kit": "uk2",
+              "leaf": "a1",
+              "run": "PAIR-TRIAL-001",
+              "atMs": 3101200,
+              "range": [
+                0.52,
+                0.78
+              ],
+              "width": 0.26,
+              "withinDeclared": true,
+              "grade": "fine",
+              "sourceDevice": "gap"
+            },
+            "provesFinalStop": true,
+            "declared": [
+              0.4,
+              1.4
+            ]
+          },
+          "direction": {
+            "ok": true,
+            "checks": [
+              {
+                "code": "MOUNT_SOURCE_INDEPENDENT",
+                "ok": true,
+                "detail": "安装方向 left 来自独立设备 hinge（代次 b4，scene@44）。"
+              },
+              {
+                "code": "PAIR_ORDER_NOT_CORROBORATED",
+                "ok": true,
+                "detail": "mount 方向 left 与组内左右顺序一致。"
+              },
+              {
+                "code": "ANGLE_GAP_CORROBORATE_SEAT",
+                "ok": true,
+                "detail": "回程角度收敛到零并保持，与窄/声明内门缝共同支持最终停位。"
+              }
+            ]
+          },
+          "basis": [
+            "安装方向来自 hinge/left",
+            "角度曲线末段稳定 380ms（阈值容差 0.2°）",
+            "门缝细测区间 0.52~0.78mm（宽 0.26）",
+            "磁接点吸合 1 次（仅阶段旁证）"
+          ]
+        },
+        "a2": {
+          "leaf": "a2",
+          "accepted": true,
+          "finalPositionProven": true,
+          "blockers": [],
+          "warnings": [],
+          "contact": {
+            "all": [
+              {
+                "uid": "ev-r-6s7nb",
+                "id": "legacy#b2#i4",
+                "sourceDevice": "legacy",
+                "transportBoot": 2,
+                "index": 4,
+                "sceneAt": 55,
+                "kind": "contact",
+                "leaf": "a2",
+                "run": null,
+                "kit": null,
+                "fieldBoot": 6,
+                "count": 12,
+                "direction": null,
+                "deg": null,
+                "engaged": true,
+                "hinge": null,
+                "range": null,
+                "team": null,
+                "ticket": null,
+                "stage": null,
+                "fieldMs": 3100630,
+                "physicalMs": null,
+                "raw": {
+                  "leaf": "a2",
+                  "boot": 6,
+                  "count": 12,
+                  "engaged": true,
+                  "at": 3100630
+                },
+                "receivedAt": null,
+                "storeKey": "ep-mxcs693k-n5kj2::legacy#b2#i4",
+                "cycleKey": "6:12",
+                "cycleReused": false,
+                "countWrap": false
+              }
+            ],
+            "engagedMoments": [
+              {
+                "id": "legacy#b2#i4",
+                "atMs": 3100630,
+                "count": 12,
+                "boot": 2
+              }
+            ],
+            "dropMoments": [],
+            "firstEngagedAtMs": 3100630,
+            "lastEngagedAtMs": 3100630,
+            "persisted": true,
+            "falsePassRisk": false
+          },
+          "waveform": {
+            "samples": [
+              {
+                "id": "modern#b3#i10",
+                "atMs": 3100320,
+                "deg": 6,
+                "direction": "return",
+                "run": "PAIR-TRIAL-001"
+              },
+              {
+                "id": "modern#b3#i11",
+                "atMs": 3100460,
+                "deg": 3.4,
+                "direction": "return",
+                "run": "PAIR-TRIAL-001"
+              },
+              {
+                "id": "modern#b3#i12",
+                "atMs": 3100600,
+                "deg": 1.5,
+                "direction": "return",
+                "run": "PAIR-TRIAL-001"
+              },
+              {
+                "id": "modern#b3#i13",
+                "atMs": 3100760,
+                "deg": 0.5,
+                "direction": "return",
+                "run": "PAIR-TRIAL-001"
+              },
+              {
+                "id": "modern#b3#i14",
+                "atMs": 3100920,
+                "deg": 0.12,
+                "direction": "return",
+                "run": "PAIR-TRIAL-001"
+              },
+              {
+                "id": "modern#b3#i15",
+                "atMs": 3101100,
+                "deg": 0,
+                "direction": "return",
+                "run": "PAIR-TRIAL-001"
+              },
+              {
+                "id": "modern#b3#i16",
+                "atMs": 3101300,
+                "deg": 0,
+                "direction": "return",
+                "run": "PAIR-TRIAL-001"
+              }
+            ],
+            "materialRebounds": [],
+            "lastReboundAtMs": null,
+            "terminalDeg": 0,
+            "stableForMs": 380,
+            "observationMs": 350,
+            "settleEpsDeg": 0.2,
+            "settled": true,
+            "sufficient": true
+          },
+          "gap": {
+            "readings": [
+              {
+                "id": "gap#b5#i4",
+                "kit": "uk2",
+                "leaf": "a2",
+                "run": "PAIR-TRIAL-001",
+                "atMs": 3101400,
+                "range": [
+                  0.5,
+                  0.8
+                ],
+                "width": 0.3,
+                "withinDeclared": true,
+                "grade": "fine",
+                "sourceDevice": "gap"
+              }
+            ],
+            "best": {
+              "id": "gap#b5#i4",
+              "kit": "uk2",
+              "leaf": "a2",
+              "run": "PAIR-TRIAL-001",
+              "atMs": 3101400,
+              "range": [
+                0.5,
+                0.8
+              ],
+              "width": 0.3,
+              "withinDeclared": true,
+              "grade": "fine",
+              "sourceDevice": "gap"
+            },
+            "provesFinalStop": true,
+            "declared": [
+              0.4,
+              1.4
+            ]
+          },
+          "direction": {
+            "ok": true,
+            "checks": [
+              {
+                "code": "MOUNT_SOURCE_INDEPENDENT",
+                "ok": true,
+                "detail": "安装方向 right 来自独立设备 hinge（代次 b4，scene@3）。"
+              },
+              {
+                "code": "PAIR_ORDER_NOT_CORROBORATED",
+                "ok": true,
+                "detail": "mount 方向 right 与组内左右顺序一致。"
+              },
+              {
+                "code": "ANGLE_GAP_CORROBORATE_SEAT",
+                "ok": true,
+                "detail": "回程角度收敛到零并保持，与窄/声明内门缝共同支持最终停位。"
+              }
+            ]
+          },
+          "basis": [
+            "安装方向来自 hinge/right",
+            "角度曲线末段稳定 380ms（阈值容差 0.2°）",
+            "门缝细测区间 0.5~0.8mm（宽 0.3）",
+            "磁接点吸合 1 次（仅阶段旁证）"
+          ]
+        }
+      },
+      "shared": {
+        "attemptId": "PAIR-TRIAL-001",
+        "startDeltaMs": 120,
+        "maxCloseUnknownMs": 350,
+        "correlated": true,
+        "independentReadbacks": 2,
+        "credible": true,
+        "reason": "两路关门开始相差 120ms ≤ 350ms，且有独立设备回读，可按同一合门事件复核干涉。"
+      },
+      "orderAnalysis": null,
+      "orderResolution": "a1-before-a2"
+    },
+    "SINGLE-TRIAL-002": {
+      "id": "SINGLE-TRIAL-002",
+      "trialNo": "TRIAL-002",
+      "kind": "single-fine-stop",
+      "setId": "new",
+      "scenario": "fine",
+      "targets": [
+        "b9"
+      ],
+      "participants": [
+        "b9"
+      ],
+      "status": "completed",
+      "createdAt": "2026-12-07T04:39:02.601Z",
+      "sceneStartTick": 65,
+      "sceneEndTick": 81,
+      "baseMs": 4200000,
+      "revisions": {
+        "b9": 0
+      },
+      "commands": [
+        {
+          "id": "cmd-SINGLE-TRIAL-002-b9",
+          "leaf": "b9",
+          "device": "modern",
+          "sentTick": 65,
+          "sentAtMs": 4200000,
+          "receiptType": "received",
+          "receiptBoot": 3,
+          "receiptAtScene": 65,
+          "error": null,
+          "status": "received"
+        }
+      ],
+      "stages": [
+        {
+          "device": "hinge",
+          "kind": "mount",
+          "leaf": "b9",
+          "atTick": 66,
+          "fieldAt": 4200020
+        },
+        {
+          "device": "modern",
+          "kind": "angle",
+          "leaf": "b9",
+          "atTick": 67,
+          "fieldAt": 4200100
+        },
+        {
+          "device": "modern",
+          "kind": "angle",
+          "leaf": "b9",
+          "atTick": 68,
+          "fieldAt": 4200220
+        },
+        {
+          "device": "modern",
+          "kind": "angle",
+          "leaf": "b9",
+          "atTick": 69,
+          "fieldAt": 4200340
+        },
+        {
+          "device": "modern",
+          "kind": "angle",
+          "leaf": "b9",
+          "atTick": 70,
+          "fieldAt": 4200460
+        },
+        {
+          "device": "modern",
+          "kind": "angle",
+          "leaf": "b9",
+          "atTick": 71,
+          "fieldAt": 4200580
+        },
+        {
+          "device": "modern",
+          "kind": "angle",
+          "leaf": "b9",
+          "atTick": 72,
+          "fieldAt": 4200640
+        },
+        {
+          "device": "modern",
+          "kind": "angle",
+          "leaf": "b9",
+          "atTick": 73,
+          "fieldAt": 4200700
+        },
+        {
+          "device": "modern",
+          "kind": "angle",
+          "leaf": "b9",
+          "atTick": 74,
+          "fieldAt": 4200820
+        },
+        {
+          "device": "modern",
+          "kind": "angle",
+          "leaf": "b9",
+          "atTick": 75,
+          "fieldAt": 4200960
+        },
+        {
+          "device": "modern",
+          "kind": "angle",
+          "leaf": "b9",
+          "atTick": 76,
+          "fieldAt": 4201120
+        },
+        {
+          "device": "modern",
+          "kind": "angle",
+          "leaf": "b9",
+          "atTick": 77,
+          "fieldAt": 4201300
+        },
+        {
+          "device": "modern",
+          "kind": "angle",
+          "leaf": "b9",
+          "atTick": 78,
+          "fieldAt": 4201480
+        },
+        {
+          "device": "gap",
+          "kind": "gap",
+          "leaf": "b9",
+          "atTick": 79,
+          "fieldAt": 4201200
+        },
+        {
+          "device": "gap",
+          "kind": "gap",
+          "leaf": "b9",
+          "atTick": 80,
+          "fieldAt": 4201400
+        }
+      ],
+      "starts": [
+        {
+          "leaf": "b9",
+          "startMs": 4200000
+        }
+      ],
+      "leafEvaluations": {
+        "b9": {
+          "leaf": "b9",
+          "accepted": true,
+          "finalPositionProven": true,
+          "blockers": [],
+          "warnings": [],
+          "contact": {
+            "all": [],
+            "engagedMoments": [],
+            "dropMoments": [],
+            "firstEngagedAtMs": null,
+            "lastEngagedAtMs": null,
+            "persisted": false,
+            "falsePassRisk": false
+          },
+          "waveform": {
+            "samples": [
+              {
+                "id": "modern#b3#i17",
+                "atMs": 4200100,
+                "deg": 3.6,
+                "direction": "return",
+                "run": "SINGLE-TRIAL-002"
+              },
+              {
+                "id": "modern#b3#i18",
+                "atMs": 4200220,
+                "deg": 2.8,
+                "direction": "return",
+                "run": "SINGLE-TRIAL-002"
+              },
+              {
+                "id": "modern#b3#i19",
+                "atMs": 4200340,
+                "deg": 1.9,
+                "direction": "return",
+                "run": "SINGLE-TRIAL-002"
+              },
+              {
+                "id": "modern#b3#i20",
+                "atMs": 4200460,
+                "deg": 1.1,
+                "direction": "return",
+                "run": "SINGLE-TRIAL-002"
+              },
+              {
+                "id": "modern#b3#i21",
+                "atMs": 4200580,
+                "deg": 0.6,
+                "direction": "return",
+                "run": "SINGLE-TRIAL-002"
+              },
+              {
+                "id": "modern#b3#i22",
+                "atMs": 4200640,
+                "deg": 0.3,
+                "direction": "rebound",
+                "run": "SINGLE-TRIAL-002"
+              },
+              {
+                "id": "modern#b3#i23",
+                "atMs": 4200700,
+                "deg": 0.3,
+                "direction": "return",
+                "run": "SINGLE-TRIAL-002"
+              },
+              {
+                "id": "modern#b3#i24",
+                "atMs": 4200820,
+                "deg": 0.12,
+                "direction": "return",
+                "run": "SINGLE-TRIAL-002"
+              },
+              {
+                "id": "modern#b3#i25",
+                "atMs": 4200960,
+                "deg": 0.05,
+                "direction": "return",
+                "run": "SINGLE-TRIAL-002"
+              },
+              {
+                "id": "modern#b3#i26",
+                "atMs": 4201120,
+                "deg": 0,
+                "direction": "return",
+                "run": "SINGLE-TRIAL-002"
+              },
+              {
+                "id": "modern#b3#i27",
+                "atMs": 4201300,
+                "deg": 0,
+                "direction": "return",
+                "run": "SINGLE-TRIAL-002"
+              },
+              {
+                "id": "modern#b3#i28",
+                "atMs": 4201480,
+                "deg": 0,
+                "direction": "return",
+                "run": "SINGLE-TRIAL-002"
+              }
+            ],
+            "materialRebounds": [],
+            "lastReboundAtMs": null,
+            "terminalDeg": 0,
+            "stableForMs": 660,
+            "observationMs": 350,
+            "settleEpsDeg": 0.2,
+            "settled": true,
+            "sufficient": true
+          },
+          "gap": {
+            "readings": [
+              {
+                "id": "gap#b5#i5",
+                "kit": "uk2",
+                "leaf": "b9",
+                "run": "SINGLE-TRIAL-002",
+                "atMs": 4201200,
+                "range": [
+                  0.55,
+                  0.72
+                ],
+                "width": 0.17,
+                "withinDeclared": true,
+                "grade": "fine",
+                "sourceDevice": "gap"
+              },
+              {
+                "id": "gap#b5#i6",
+                "kit": "uk2",
+                "leaf": "b9",
+                "run": "SINGLE-TRIAL-002",
+                "atMs": 4201400,
+                "range": [
+                  0.58,
+                  0.7
+                ],
+                "width": 0.12,
+                "withinDeclared": true,
+                "grade": "fine",
+                "sourceDevice": "gap"
+              }
+            ],
+            "best": {
+              "id": "gap#b5#i6",
+              "kit": "uk2",
+              "leaf": "b9",
+              "run": "SINGLE-TRIAL-002",
+              "atMs": 4201400,
+              "range": [
+                0.58,
+                0.7
+              ],
+              "width": 0.12,
+              "withinDeclared": true,
+              "grade": "fine",
+              "sourceDevice": "gap"
+            },
+            "provesFinalStop": true,
+            "declared": [
+              0.4,
+              1.4
+            ]
+          },
+          "direction": {
+            "ok": true,
+            "checks": [
+              {
+                "code": "MOUNT_SOURCE_INDEPENDENT",
+                "ok": true,
+                "detail": "安装方向 left 来自独立设备 hinge（代次 b4，scene@66）。"
+              },
+              {
+                "code": "PAIR_ORDER_NOT_CORROBORATED",
+                "ok": true,
+                "detail": "mount 方向 left 与组内左右顺序一致。"
+              },
+              {
+                "code": "ANGLE_GAP_CORROBORATE_SEAT",
+                "ok": true,
+                "detail": "回程角度收敛到零并保持，与窄/声明内门缝共同支持最终停位。"
+              }
+            ]
+          },
+          "basis": [
+            "安装方向来自 hinge/left",
+            "角度曲线末段稳定 660ms（阈值容差 0.2°）",
+            "门缝细测区间 0.58~0.7mm（宽 0.12）"
+          ]
+        }
+      }
+    }
+  },
+  "evidence": [
+    {
+      "uid": "ev-1-vv29e",
+      "id": "legacy#b2#i1",
+      "sourceDevice": "legacy",
+      "transportBoot": 2,
+      "index": 1,
+      "sceneAt": 6,
+      "kind": "contact",
+      "leaf": "a2",
+      "run": null,
+      "kit": null,
+      "fieldBoot": 6,
+      "count": 65535,
+      "direction": null,
+      "deg": null,
+      "engaged": true,
+      "hinge": null,
+      "range": null,
+      "team": null,
+      "ticket": null,
+      "stage": null,
+      "fieldMs": 6,
+      "physicalMs": null,
+      "raw": {
+        "leaf": "a2",
+        "boot": 6,
+        "count": 65535,
+        "engaged": true,
+        "at": 6
+      },
+      "receivedAt": null,
+      "storeKey": "ep-mxcs693k-n5kj2::legacy#b2#i1",
+      "cycleKey": "6:65535",
+      "cycleReused": false,
+      "countWrap": false
+    },
+    {
+      "uid": "ev-2-eemrx",
+      "id": "legacy#b2#i2",
+      "sourceDevice": "legacy",
+      "transportBoot": 2,
+      "index": 2,
+      "sceneAt": 7,
+      "kind": "contact",
+      "leaf": "a2",
+      "run": null,
+      "kit": null,
+      "fieldBoot": 6,
+      "count": 0,
+      "direction": null,
+      "deg": null,
+      "engaged": false,
+      "hinge": null,
+      "range": null,
+      "team": null,
+      "ticket": null,
+      "stage": null,
+      "fieldMs": 7,
+      "physicalMs": null,
+      "raw": {
+        "leaf": "a2",
+        "boot": 6,
+        "count": 0,
+        "engaged": false,
+        "at": 7
+      },
+      "receivedAt": null,
+      "storeKey": "ep-mxcs693k-n5kj2::legacy#b2#i2",
+      "cycleKey": "6:0",
+      "cycleReused": false,
+      "countWrap": true
+    },
+    {
+      "uid": "ev-3-ncp7a",
+      "id": "modern#b3#i1",
+      "sourceDevice": "modern",
+      "transportBoot": 3,
+      "index": 1,
+      "sceneAt": 11,
+      "kind": "angle",
+      "leaf": "b9",
+      "run": "q6",
+      "kit": null,
+      "fieldBoot": 2,
+      "count": null,
+      "direction": "return",
+      "deg": 2.8,
+      "engaged": null,
+      "hinge": null,
+      "range": null,
+      "team": null,
+      "ticket": null,
+      "stage": null,
+      "fieldMs": 11,
+      "physicalMs": null,
+      "raw": {
+        "leaf": "b9",
+        "boot": 2,
+        "run": "q6",
+        "deg": 2.8,
+        "direction": "return",
+        "at": 11
+      },
+      "receivedAt": null,
+      "storeKey": "ep-mxcs693k-n5kj2::modern#b3#i1"
+    },
+    {
+      "uid": "ev-4-x3rc2",
+      "id": "modern#b3#i2",
+      "sourceDevice": "modern",
+      "transportBoot": 3,
+      "index": 2,
+      "sceneAt": 24,
+      "kind": "angle",
+      "leaf": "a2",
+      "run": "q4",
+      "kit": null,
+      "fieldBoot": 2,
+      "count": null,
+      "direction": "rebound",
+      "deg": 1.2,
+      "engaged": null,
+      "hinge": null,
+      "range": null,
+      "team": null,
+      "ticket": null,
+      "stage": null,
+      "fieldMs": 24,
+      "physicalMs": null,
+      "raw": {
+        "leaf": "a2",
+        "boot": 2,
+        "run": "q4",
+        "deg": 1.2,
+        "direction": "rebound",
+        "at": 24
+      },
+      "receivedAt": null,
+      "storeKey": "ep-mxcs693k-n5kj2::modern#b3#i2"
+    },
+    {
+      "uid": "ev-5-gesg7",
+      "id": "gap#b5#i1",
+      "sourceDevice": "gap",
+      "transportBoot": 5,
+      "index": 1,
+      "sceneAt": 15,
+      "kind": "gap",
+      "leaf": "a2",
+      "run": "q4",
+      "kit": "uk2",
+      "fieldBoot": null,
+      "count": null,
+      "direction": null,
+      "deg": null,
+      "engaged": null,
+      "hinge": null,
+      "range": [
+        0.4,
+        1.4
+      ],
+      "team": null,
+      "ticket": null,
+      "stage": null,
+      "fieldMs": null,
+      "physicalMs": 15,
+      "raw": {
+        "kit": "uk2",
+        "leaf": "a2",
+        "run": "q4",
+        "range": [
+          0.4,
+          1.4
+        ],
+        "physicalAt": 15
+      },
+      "receivedAt": null,
+      "storeKey": "ep-mxcs693k-n5kj2::gap#b5#i1"
+    },
+    {
+      "uid": "ev-6-wvhpf",
+      "id": "gap#b5#i2",
+      "sourceDevice": "gap",
+      "transportBoot": 5,
+      "index": 2,
+      "sceneAt": 29,
+      "kind": "gap",
+      "leaf": "b9",
+      "run": "q6",
+      "kit": "uk2",
+      "fieldBoot": null,
+      "count": null,
+      "direction": null,
+      "deg": null,
+      "engaged": null,
+      "hinge": null,
+      "range": [
+        0.6,
+        0.9
+      ],
+      "team": null,
+      "ticket": null,
+      "stage": null,
+      "fieldMs": null,
+      "physicalMs": 29,
+      "raw": {
+        "kit": "uk2",
+        "leaf": "b9",
+        "run": "q6",
+        "range": [
+          0.6,
+          0.9
+        ],
+        "physicalAt": 29
+      },
+      "receivedAt": null,
+      "storeKey": "ep-mxcs693k-n5kj2::gap#b5#i2"
+    },
+    {
+      "uid": "ev-7-puj47",
+      "id": "handover#b6#i1",
+      "sourceDevice": "handover",
+      "transportBoot": 6,
+      "index": 1,
+      "sceneAt": 18,
+      "kind": "handover",
+      "leaf": "a1",
+      "run": null,
+      "kit": null,
+      "fieldBoot": null,
+      "count": null,
+      "direction": null,
+      "deg": null,
+      "engaged": null,
+      "hinge": null,
+      "range": null,
+      "team": "y2",
+      "ticket": "h2",
+      "stage": "received",
+      "fieldMs": null,
+      "physicalMs": null,
+      "raw": {
+        "team": "y2",
+        "leaf": "a1",
+        "ticket": "h2",
+        "stage": "received"
+      },
+      "receivedAt": null,
+      "storeKey": "ep-mxcs693k-n5kj2::handover#b6#i1"
+    },
+    {
+      "uid": "ev-8-ui724",
+      "id": "hinge#b4#i1",
+      "sourceDevice": "hinge",
+      "transportBoot": 4,
+      "index": 1,
+      "sceneAt": 3,
+      "kind": "mount",
+      "leaf": "a2",
+      "run": null,
+      "kit": null,
+      "fieldBoot": null,
+      "count": null,
+      "direction": null,
+      "deg": null,
+      "engaged": null,
+      "hinge": "right",
+      "range": null,
+      "team": null,
+      "ticket": null,
+      "stage": null,
+      "fieldMs": null,
+      "physicalMs": 3,
+      "raw": {
+        "leaf": "a2",
+        "hinge": "right",
+        "physicalAt": 3
+      },
+      "receivedAt": null,
+      "storeKey": "ep-mxcs693k-n5kj2::hinge#b4#i1"
+    },
+    {
+      "uid": "ev-h-pzwzr",
+      "id": "hinge#b4#i2",
+      "sourceDevice": "hinge",
+      "transportBoot": 4,
+      "index": 2,
+      "sceneAt": 44,
+      "kind": "mount",
+      "leaf": "a1",
+      "run": null,
+      "kit": null,
+      "fieldBoot": null,
+      "count": null,
+      "direction": null,
+      "deg": null,
+      "engaged": null,
+      "hinge": "left",
+      "range": null,
+      "team": null,
+      "ticket": null,
+      "stage": null,
+      "fieldMs": null,
+      "physicalMs": 44,
+      "raw": {
+        "leaf": "a1",
+        "hinge": "left",
+        "physicalAt": 44
+      },
+      "receivedAt": null,
+      "storeKey": "ep-mxcs693k-n5kj2::hinge#b4#i2"
+    },
+    {
+      "uid": "ev-i-dyiww",
+      "id": "modern#b3#i3",
+      "sourceDevice": "modern",
+      "transportBoot": 3,
+      "index": 3,
+      "sceneAt": 47,
+      "kind": "angle",
+      "leaf": "a1",
+      "run": "PAIR-TRIAL-001",
+      "kit": null,
+      "fieldBoot": 2,
+      "count": null,
+      "direction": "return",
+      "deg": 6,
+      "engaged": null,
+      "hinge": null,
+      "range": null,
+      "team": null,
+      "ticket": null,
+      "stage": null,
+      "fieldMs": 3100120,
+      "physicalMs": null,
+      "raw": {
+        "leaf": "a1",
+        "boot": 2,
+        "run": "PAIR-TRIAL-001",
+        "deg": 6,
+        "direction": "return",
+        "at": 3100120
+      },
+      "receivedAt": null,
+      "storeKey": "ep-mxcs693k-n5kj2::modern#b3#i3"
+    },
+    {
+      "uid": "ev-j-dietq",
+      "id": "modern#b3#i4",
+      "sourceDevice": "modern",
+      "transportBoot": 3,
+      "index": 4,
+      "sceneAt": 48,
+      "kind": "angle",
+      "leaf": "a1",
+      "run": "PAIR-TRIAL-001",
+      "kit": null,
+      "fieldBoot": 2,
+      "count": null,
+      "direction": "return",
+      "deg": 3.4,
+      "engaged": null,
+      "hinge": null,
+      "range": null,
+      "team": null,
+      "ticket": null,
+      "stage": null,
+      "fieldMs": 3100260,
+      "physicalMs": null,
+      "raw": {
+        "leaf": "a1",
+        "boot": 2,
+        "run": "PAIR-TRIAL-001",
+        "deg": 3.4,
+        "direction": "return",
+        "at": 3100260
+      },
+      "receivedAt": null,
+      "storeKey": "ep-mxcs693k-n5kj2::modern#b3#i4"
+    },
+    {
+      "uid": "ev-k-yotp1",
+      "id": "legacy#b2#i3",
+      "sourceDevice": "legacy",
+      "transportBoot": 2,
+      "index": 3,
+      "sceneAt": 46,
+      "kind": "contact",
+      "leaf": "a1",
+      "run": null,
+      "kit": null,
+      "fieldBoot": 6,
+      "count": 11,
+      "direction": null,
+      "deg": null,
+      "engaged": true,
+      "hinge": null,
+      "range": null,
+      "team": null,
+      "ticket": null,
+      "stage": null,
+      "fieldMs": 3100430,
+      "physicalMs": null,
+      "raw": {
+        "leaf": "a1",
+        "boot": 6,
+        "count": 11,
+        "engaged": true,
+        "at": 3100430
+      },
+      "receivedAt": null,
+      "storeKey": "ep-mxcs693k-n5kj2::legacy#b2#i3",
+      "cycleKey": "6:11",
+      "cycleReused": false,
+      "countWrap": false
+    },
+    {
+      "uid": "ev-l-mgueb",
+      "id": "modern#b3#i5",
+      "sourceDevice": "modern",
+      "transportBoot": 3,
+      "index": 5,
+      "sceneAt": 49,
+      "kind": "angle",
+      "leaf": "a1",
+      "run": "PAIR-TRIAL-001",
+      "kit": null,
+      "fieldBoot": 2,
+      "count": null,
+      "direction": "return",
+      "deg": 1.5,
+      "engaged": null,
+      "hinge": null,
+      "range": null,
+      "team": null,
+      "ticket": null,
+      "stage": null,
+      "fieldMs": 3100400,
+      "physicalMs": null,
+      "raw": {
+        "leaf": "a1",
+        "boot": 2,
+        "run": "PAIR-TRIAL-001",
+        "deg": 1.5,
+        "direction": "return",
+        "at": 3100400
+      },
+      "receivedAt": null,
+      "storeKey": "ep-mxcs693k-n5kj2::modern#b3#i5"
+    },
+    {
+      "uid": "ev-m-eoo4z",
+      "id": "modern#b3#i6",
+      "sourceDevice": "modern",
+      "transportBoot": 3,
+      "index": 6,
+      "sceneAt": 50,
+      "kind": "angle",
+      "leaf": "a1",
+      "run": "PAIR-TRIAL-001",
+      "kit": null,
+      "fieldBoot": 2,
+      "count": null,
+      "direction": "return",
+      "deg": 0.5,
+      "engaged": null,
+      "hinge": null,
+      "range": null,
+      "team": null,
+      "ticket": null,
+      "stage": null,
+      "fieldMs": 3100560,
+      "physicalMs": null,
+      "raw": {
+        "leaf": "a1",
+        "boot": 2,
+        "run": "PAIR-TRIAL-001",
+        "deg": 0.5,
+        "direction": "return",
+        "at": 3100560
+      },
+      "receivedAt": null,
+      "storeKey": "ep-mxcs693k-n5kj2::modern#b3#i6"
+    },
+    {
+      "uid": "ev-n-n5rqt",
+      "id": "modern#b3#i7",
+      "sourceDevice": "modern",
+      "transportBoot": 3,
+      "index": 7,
+      "sceneAt": 51,
+      "kind": "angle",
+      "leaf": "a1",
+      "run": "PAIR-TRIAL-001",
+      "kit": null,
+      "fieldBoot": 2,
+      "count": null,
+      "direction": "return",
+      "deg": 0.12,
+      "engaged": null,
+      "hinge": null,
+      "range": null,
+      "team": null,
+      "ticket": null,
+      "stage": null,
+      "fieldMs": 3100720,
+      "physicalMs": null,
+      "raw": {
+        "leaf": "a1",
+        "boot": 2,
+        "run": "PAIR-TRIAL-001",
+        "deg": 0.12,
+        "direction": "return",
+        "at": 3100720
+      },
+      "receivedAt": null,
+      "storeKey": "ep-mxcs693k-n5kj2::modern#b3#i7"
+    },
+    {
+      "uid": "ev-o-ejhci",
+      "id": "modern#b3#i8",
+      "sourceDevice": "modern",
+      "transportBoot": 3,
+      "index": 8,
+      "sceneAt": 52,
+      "kind": "angle",
+      "leaf": "a1",
+      "run": "PAIR-TRIAL-001",
+      "kit": null,
+      "fieldBoot": 2,
+      "count": null,
+      "direction": "return",
+      "deg": 0,
+      "engaged": null,
+      "hinge": null,
+      "range": null,
+      "team": null,
+      "ticket": null,
+      "stage": null,
+      "fieldMs": 3100900,
+      "physicalMs": null,
+      "raw": {
+        "leaf": "a1",
+        "boot": 2,
+        "run": "PAIR-TRIAL-001",
+        "deg": 0,
+        "direction": "return",
+        "at": 3100900
+      },
+      "receivedAt": null,
+      "storeKey": "ep-mxcs693k-n5kj2::modern#b3#i8"
+    },
+    {
+      "uid": "ev-p-y1i1s",
+      "id": "modern#b3#i9",
+      "sourceDevice": "modern",
+      "transportBoot": 3,
+      "index": 9,
+      "sceneAt": 53,
+      "kind": "angle",
+      "leaf": "a1",
+      "run": "PAIR-TRIAL-001",
+      "kit": null,
+      "fieldBoot": 2,
+      "count": null,
+      "direction": "return",
+      "deg": 0,
+      "engaged": null,
+      "hinge": null,
+      "range": null,
+      "team": null,
+      "ticket": null,
+      "stage": null,
+      "fieldMs": 3101100,
+      "physicalMs": null,
+      "raw": {
+        "leaf": "a1",
+        "boot": 2,
+        "run": "PAIR-TRIAL-001",
+        "deg": 0,
+        "direction": "return",
+        "at": 3101100
+      },
+      "receivedAt": null,
+      "storeKey": "ep-mxcs693k-n5kj2::modern#b3#i9"
+    },
+    {
+      "uid": "ev-q-fe8wy",
+      "id": "gap#b5#i3",
+      "sourceDevice": "gap",
+      "transportBoot": 5,
+      "index": 3,
+      "sceneAt": 54,
+      "kind": "gap",
+      "leaf": "a1",
+      "run": "PAIR-TRIAL-001",
+      "kit": "uk2",
+      "fieldBoot": null,
+      "count": null,
+      "direction": null,
+      "deg": null,
+      "engaged": null,
+      "hinge": null,
+      "range": [
+        0.52,
+        0.78
+      ],
+      "team": null,
+      "ticket": null,
+      "stage": null,
+      "fieldMs": null,
+      "physicalMs": 3101200,
+      "raw": {
+        "kit": "uk2",
+        "leaf": "a1",
+        "run": "PAIR-TRIAL-001",
+        "range": [
+          0.52,
+          0.78
+        ],
+        "physicalAt": 3101200
+      },
+      "receivedAt": null,
+      "storeKey": "ep-mxcs693k-n5kj2::gap#b5#i3"
+    },
+    {
+      "uid": "ev-r-6s7nb",
+      "id": "legacy#b2#i4",
+      "sourceDevice": "legacy",
+      "transportBoot": 2,
+      "index": 4,
+      "sceneAt": 55,
+      "kind": "contact",
+      "leaf": "a2",
+      "run": null,
+      "kit": null,
+      "fieldBoot": 6,
+      "count": 12,
+      "direction": null,
+      "deg": null,
+      "engaged": true,
+      "hinge": null,
+      "range": null,
+      "team": null,
+      "ticket": null,
+      "stage": null,
+      "fieldMs": 3100630,
+      "physicalMs": null,
+      "raw": {
+        "leaf": "a2",
+        "boot": 6,
+        "count": 12,
+        "engaged": true,
+        "at": 3100630
+      },
+      "receivedAt": null,
+      "storeKey": "ep-mxcs693k-n5kj2::legacy#b2#i4",
+      "cycleKey": "6:12",
+      "cycleReused": false,
+      "countWrap": false
+    },
+    {
+      "uid": "ev-s-1kn3n",
+      "id": "modern#b3#i10",
+      "sourceDevice": "modern",
+      "transportBoot": 3,
+      "index": 10,
+      "sceneAt": 56,
+      "kind": "angle",
+      "leaf": "a2",
+      "run": "PAIR-TRIAL-001",
+      "kit": null,
+      "fieldBoot": 2,
+      "count": null,
+      "direction": "return",
+      "deg": 6,
+      "engaged": null,
+      "hinge": null,
+      "range": null,
+      "team": null,
+      "ticket": null,
+      "stage": null,
+      "fieldMs": 3100320,
+      "physicalMs": null,
+      "raw": {
+        "leaf": "a2",
+        "boot": 2,
+        "run": "PAIR-TRIAL-001",
+        "deg": 6,
+        "direction": "return",
+        "at": 3100320
+      },
+      "receivedAt": null,
+      "storeKey": "ep-mxcs693k-n5kj2::modern#b3#i10"
+    },
+    {
+      "uid": "ev-t-6d03c",
+      "id": "modern#b3#i11",
+      "sourceDevice": "modern",
+      "transportBoot": 3,
+      "index": 11,
+      "sceneAt": 57,
+      "kind": "angle",
+      "leaf": "a2",
+      "run": "PAIR-TRIAL-001",
+      "kit": null,
+      "fieldBoot": 2,
+      "count": null,
+      "direction": "return",
+      "deg": 3.4,
+      "engaged": null,
+      "hinge": null,
+      "range": null,
+      "team": null,
+      "ticket": null,
+      "stage": null,
+      "fieldMs": 3100460,
+      "physicalMs": null,
+      "raw": {
+        "leaf": "a2",
+        "boot": 2,
+        "run": "PAIR-TRIAL-001",
+        "deg": 3.4,
+        "direction": "return",
+        "at": 3100460
+      },
+      "receivedAt": null,
+      "storeKey": "ep-mxcs693k-n5kj2::modern#b3#i11"
+    },
+    {
+      "uid": "ev-u-rvsv2",
+      "id": "modern#b3#i12",
+      "sourceDevice": "modern",
+      "transportBoot": 3,
+      "index": 12,
+      "sceneAt": 58,
+      "kind": "angle",
+      "leaf": "a2",
+      "run": "PAIR-TRIAL-001",
+      "kit": null,
+      "fieldBoot": 2,
+      "count": null,
+      "direction": "return",
+      "deg": 1.5,
+      "engaged": null,
+      "hinge": null,
+      "range": null,
+      "team": null,
+      "ticket": null,
+      "stage": null,
+      "fieldMs": 3100600,
+      "physicalMs": null,
+      "raw": {
+        "leaf": "a2",
+        "boot": 2,
+        "run": "PAIR-TRIAL-001",
+        "deg": 1.5,
+        "direction": "return",
+        "at": 3100600
+      },
+      "receivedAt": null,
+      "storeKey": "ep-mxcs693k-n5kj2::modern#b3#i12"
+    },
+    {
+      "uid": "ev-v-eksz1",
+      "id": "modern#b3#i13",
+      "sourceDevice": "modern",
+      "transportBoot": 3,
+      "index": 13,
+      "sceneAt": 59,
+      "kind": "angle",
+      "leaf": "a2",
+      "run": "PAIR-TRIAL-001",
+      "kit": null,
+      "fieldBoot": 2,
+      "count": null,
+      "direction": "return",
+      "deg": 0.5,
+      "engaged": null,
+      "hinge": null,
+      "range": null,
+      "team": null,
+      "ticket": null,
+      "stage": null,
+      "fieldMs": 3100760,
+      "physicalMs": null,
+      "raw": {
+        "leaf": "a2",
+        "boot": 2,
+        "run": "PAIR-TRIAL-001",
+        "deg": 0.5,
+        "direction": "return",
+        "at": 3100760
+      },
+      "receivedAt": null,
+      "storeKey": "ep-mxcs693k-n5kj2::modern#b3#i13"
+    },
+    {
+      "uid": "ev-w-ev5cl",
+      "id": "modern#b3#i14",
+      "sourceDevice": "modern",
+      "transportBoot": 3,
+      "index": 14,
+      "sceneAt": 60,
+      "kind": "angle",
+      "leaf": "a2",
+      "run": "PAIR-TRIAL-001",
+      "kit": null,
+      "fieldBoot": 2,
+      "count": null,
+      "direction": "return",
+      "deg": 0.12,
+      "engaged": null,
+      "hinge": null,
+      "range": null,
+      "team": null,
+      "ticket": null,
+      "stage": null,
+      "fieldMs": 3100920,
+      "physicalMs": null,
+      "raw": {
+        "leaf": "a2",
+        "boot": 2,
+        "run": "PAIR-TRIAL-001",
+        "deg": 0.12,
+        "direction": "return",
+        "at": 3100920
+      },
+      "receivedAt": null,
+      "storeKey": "ep-mxcs693k-n5kj2::modern#b3#i14"
+    },
+    {
+      "uid": "ev-x-a56ku",
+      "id": "modern#b3#i15",
+      "sourceDevice": "modern",
+      "transportBoot": 3,
+      "index": 15,
+      "sceneAt": 61,
+      "kind": "angle",
+      "leaf": "a2",
+      "run": "PAIR-TRIAL-001",
+      "kit": null,
+      "fieldBoot": 2,
+      "count": null,
+      "direction": "return",
+      "deg": 0,
+      "engaged": null,
+      "hinge": null,
+      "range": null,
+      "team": null,
+      "ticket": null,
+      "stage": null,
+      "fieldMs": 3101100,
+      "physicalMs": null,
+      "raw": {
+        "leaf": "a2",
+        "boot": 2,
+        "run": "PAIR-TRIAL-001",
+        "deg": 0,
+        "direction": "return",
+        "at": 3101100
+      },
+      "receivedAt": null,
+      "storeKey": "ep-mxcs693k-n5kj2::modern#b3#i15"
+    },
+    {
+      "uid": "ev-y-bvy8f",
+      "id": "modern#b3#i16",
+      "sourceDevice": "modern",
+      "transportBoot": 3,
+      "index": 16,
+      "sceneAt": 62,
+      "kind": "angle",
+      "leaf": "a2",
+      "run": "PAIR-TRIAL-001",
+      "kit": null,
+      "fieldBoot": 2,
+      "count": null,
+      "direction": "return",
+      "deg": 0,
+      "engaged": null,
+      "hinge": null,
+      "range": null,
+      "team": null,
+      "ticket": null,
+      "stage": null,
+      "fieldMs": 3101300,
+      "physicalMs": null,
+      "raw": {
+        "leaf": "a2",
+        "boot": 2,
+        "run": "PAIR-TRIAL-001",
+        "deg": 0,
+        "direction": "return",
+        "at": 3101300
+      },
+      "receivedAt": null,
+      "storeKey": "ep-mxcs693k-n5kj2::modern#b3#i16"
+    },
+    {
+      "uid": "ev-z-ks8it",
+      "id": "gap#b5#i4",
+      "sourceDevice": "gap",
+      "transportBoot": 5,
+      "index": 4,
+      "sceneAt": 63,
+      "kind": "gap",
+      "leaf": "a2",
+      "run": "PAIR-TRIAL-001",
+      "kit": "uk2",
+      "fieldBoot": null,
+      "count": null,
+      "direction": null,
+      "deg": null,
+      "engaged": null,
+      "hinge": null,
+      "range": [
+        0.5,
+        0.8
+      ],
+      "team": null,
+      "ticket": null,
+      "stage": null,
+      "fieldMs": null,
+      "physicalMs": 3101400,
+      "raw": {
+        "kit": "uk2",
+        "leaf": "a2",
+        "run": "PAIR-TRIAL-001",
+        "range": [
+          0.5,
+          0.8
+        ],
+        "physicalAt": 3101400
+      },
+      "receivedAt": null,
+      "storeKey": "ep-mxcs693k-n5kj2::gap#b5#i4"
+    },
+    {
+      "uid": "ev-1h-bzu37",
+      "id": "hinge#b4#i3",
+      "sourceDevice": "hinge",
+      "transportBoot": 4,
+      "index": 3,
+      "sceneAt": 66,
+      "kind": "mount",
+      "leaf": "b9",
+      "run": null,
+      "kit": null,
+      "fieldBoot": null,
+      "count": null,
+      "direction": null,
+      "deg": null,
+      "engaged": null,
+      "hinge": "left",
+      "range": null,
+      "team": null,
+      "ticket": null,
+      "stage": null,
+      "fieldMs": null,
+      "physicalMs": 4200020,
+      "raw": {
+        "leaf": "b9",
+        "hinge": "left",
+        "physicalAt": 4200020
+      },
+      "receivedAt": null,
+      "storeKey": "ep-mxcs693k-n5kj2::hinge#b4#i3"
+    },
+    {
+      "uid": "ev-1i-bifgy",
+      "id": "modern#b3#i17",
+      "sourceDevice": "modern",
+      "transportBoot": 3,
+      "index": 17,
+      "sceneAt": 67,
+      "kind": "angle",
+      "leaf": "b9",
+      "run": "SINGLE-TRIAL-002",
+      "kit": null,
+      "fieldBoot": 2,
+      "count": null,
+      "direction": "return",
+      "deg": 3.6,
+      "engaged": null,
+      "hinge": null,
+      "range": null,
+      "team": null,
+      "ticket": null,
+      "stage": null,
+      "fieldMs": 4200100,
+      "physicalMs": null,
+      "raw": {
+        "leaf": "b9",
+        "boot": 2,
+        "run": "SINGLE-TRIAL-002",
+        "deg": 3.6,
+        "direction": "return",
+        "at": 4200100
+      },
+      "receivedAt": null,
+      "storeKey": "ep-mxcs693k-n5kj2::modern#b3#i17"
+    },
+    {
+      "uid": "ev-1j-kefp9",
+      "id": "modern#b3#i18",
+      "sourceDevice": "modern",
+      "transportBoot": 3,
+      "index": 18,
+      "sceneAt": 68,
+      "kind": "angle",
+      "leaf": "b9",
+      "run": "SINGLE-TRIAL-002",
+      "kit": null,
+      "fieldBoot": 2,
+      "count": null,
+      "direction": "return",
+      "deg": 2.8,
+      "engaged": null,
+      "hinge": null,
+      "range": null,
+      "team": null,
+      "ticket": null,
+      "stage": null,
+      "fieldMs": 4200220,
+      "physicalMs": null,
+      "raw": {
+        "leaf": "b9",
+        "boot": 2,
+        "run": "SINGLE-TRIAL-002",
+        "deg": 2.8,
+        "direction": "return",
+        "at": 4200220
+      },
+      "receivedAt": null,
+      "storeKey": "ep-mxcs693k-n5kj2::modern#b3#i18"
+    },
+    {
+      "uid": "ev-1k-pl3d2",
+      "id": "modern#b3#i19",
+      "sourceDevice": "modern",
+      "transportBoot": 3,
+      "index": 19,
+      "sceneAt": 69,
+      "kind": "angle",
+      "leaf": "b9",
+      "run": "SINGLE-TRIAL-002",
+      "kit": null,
+      "fieldBoot": 2,
+      "count": null,
+      "direction": "return",
+      "deg": 1.9,
+      "engaged": null,
+      "hinge": null,
+      "range": null,
+      "team": null,
+      "ticket": null,
+      "stage": null,
+      "fieldMs": 4200340,
+      "physicalMs": null,
+      "raw": {
+        "leaf": "b9",
+        "boot": 2,
+        "run": "SINGLE-TRIAL-002",
+        "deg": 1.9,
+        "direction": "return",
+        "at": 4200340
+      },
+      "receivedAt": null,
+      "storeKey": "ep-mxcs693k-n5kj2::modern#b3#i19"
+    },
+    {
+      "uid": "ev-1l-vwcvx",
+      "id": "modern#b3#i20",
+      "sourceDevice": "modern",
+      "transportBoot": 3,
+      "index": 20,
+      "sceneAt": 70,
+      "kind": "angle",
+      "leaf": "b9",
+      "run": "SINGLE-TRIAL-002",
+      "kit": null,
+      "fieldBoot": 2,
+      "count": null,
+      "direction": "return",
+      "deg": 1.1,
+      "engaged": null,
+      "hinge": null,
+      "range": null,
+      "team": null,
+      "ticket": null,
+      "stage": null,
+      "fieldMs": 4200460,
+      "physicalMs": null,
+      "raw": {
+        "leaf": "b9",
+        "boot": 2,
+        "run": "SINGLE-TRIAL-002",
+        "deg": 1.1,
+        "direction": "return",
+        "at": 4200460
+      },
+      "receivedAt": null,
+      "storeKey": "ep-mxcs693k-n5kj2::modern#b3#i20"
+    },
+    {
+      "uid": "ev-1m-bl5tk",
+      "id": "modern#b3#i21",
+      "sourceDevice": "modern",
+      "transportBoot": 3,
+      "index": 21,
+      "sceneAt": 71,
+      "kind": "angle",
+      "leaf": "b9",
+      "run": "SINGLE-TRIAL-002",
+      "kit": null,
+      "fieldBoot": 2,
+      "count": null,
+      "direction": "return",
+      "deg": 0.6,
+      "engaged": null,
+      "hinge": null,
+      "range": null,
+      "team": null,
+      "ticket": null,
+      "stage": null,
+      "fieldMs": 4200580,
+      "physicalMs": null,
+      "raw": {
+        "leaf": "b9",
+        "boot": 2,
+        "run": "SINGLE-TRIAL-002",
+        "deg": 0.6,
+        "direction": "return",
+        "at": 4200580
+      },
+      "receivedAt": null,
+      "storeKey": "ep-mxcs693k-n5kj2::modern#b3#i21"
+    },
+    {
+      "uid": "ev-1n-lqphc",
+      "id": "modern#b3#i22",
+      "sourceDevice": "modern",
+      "transportBoot": 3,
+      "index": 22,
+      "sceneAt": 72,
+      "kind": "angle",
+      "leaf": "b9",
+      "run": "SINGLE-TRIAL-002",
+      "kit": null,
+      "fieldBoot": 2,
+      "count": null,
+      "direction": "rebound",
+      "deg": 0.3,
+      "engaged": null,
+      "hinge": null,
+      "range": null,
+      "team": null,
+      "ticket": null,
+      "stage": null,
+      "fieldMs": 4200640,
+      "physicalMs": null,
+      "raw": {
+        "leaf": "b9",
+        "boot": 2,
+        "run": "SINGLE-TRIAL-002",
+        "deg": 0.3,
+        "direction": "rebound",
+        "at": 4200640
+      },
+      "receivedAt": null,
+      "storeKey": "ep-mxcs693k-n5kj2::modern#b3#i22"
+    },
+    {
+      "uid": "ev-1o-zdymt",
+      "id": "modern#b3#i23",
+      "sourceDevice": "modern",
+      "transportBoot": 3,
+      "index": 23,
+      "sceneAt": 73,
+      "kind": "angle",
+      "leaf": "b9",
+      "run": "SINGLE-TRIAL-002",
+      "kit": null,
+      "fieldBoot": 2,
+      "count": null,
+      "direction": "return",
+      "deg": 0.3,
+      "engaged": null,
+      "hinge": null,
+      "range": null,
+      "team": null,
+      "ticket": null,
+      "stage": null,
+      "fieldMs": 4200700,
+      "physicalMs": null,
+      "raw": {
+        "leaf": "b9",
+        "boot": 2,
+        "run": "SINGLE-TRIAL-002",
+        "deg": 0.3,
+        "direction": "return",
+        "at": 4200700
+      },
+      "receivedAt": null,
+      "storeKey": "ep-mxcs693k-n5kj2::modern#b3#i23"
+    },
+    {
+      "uid": "ev-1p-tu2oq",
+      "id": "modern#b3#i24",
+      "sourceDevice": "modern",
+      "transportBoot": 3,
+      "index": 24,
+      "sceneAt": 74,
+      "kind": "angle",
+      "leaf": "b9",
+      "run": "SINGLE-TRIAL-002",
+      "kit": null,
+      "fieldBoot": 2,
+      "count": null,
+      "direction": "return",
+      "deg": 0.12,
+      "engaged": null,
+      "hinge": null,
+      "range": null,
+      "team": null,
+      "ticket": null,
+      "stage": null,
+      "fieldMs": 4200820,
+      "physicalMs": null,
+      "raw": {
+        "leaf": "b9",
+        "boot": 2,
+        "run": "SINGLE-TRIAL-002",
+        "deg": 0.12,
+        "direction": "return",
+        "at": 4200820
+      },
+      "receivedAt": null,
+      "storeKey": "ep-mxcs693k-n5kj2::modern#b3#i24"
+    },
+    {
+      "uid": "ev-1q-cxhb3",
+      "id": "modern#b3#i25",
+      "sourceDevice": "modern",
+      "transportBoot": 3,
+      "index": 25,
+      "sceneAt": 75,
+      "kind": "angle",
+      "leaf": "b9",
+      "run": "SINGLE-TRIAL-002",
+      "kit": null,
+      "fieldBoot": 2,
+      "count": null,
+      "direction": "return",
+      "deg": 0.05,
+      "engaged": null,
+      "hinge": null,
+      "range": null,
+      "team": null,
+      "ticket": null,
+      "stage": null,
+      "fieldMs": 4200960,
+      "physicalMs": null,
+      "raw": {
+        "leaf": "b9",
+        "boot": 2,
+        "run": "SINGLE-TRIAL-002",
+        "deg": 0.05,
+        "direction": "return",
+        "at": 4200960
+      },
+      "receivedAt": null,
+      "storeKey": "ep-mxcs693k-n5kj2::modern#b3#i25"
+    },
+    {
+      "uid": "ev-1r-c3f7f",
+      "id": "modern#b3#i26",
+      "sourceDevice": "modern",
+      "transportBoot": 3,
+      "index": 26,
+      "sceneAt": 76,
+      "kind": "angle",
+      "leaf": "b9",
+      "run": "SINGLE-TRIAL-002",
+      "kit": null,
+      "fieldBoot": 2,
+      "count": null,
+      "direction": "return",
+      "deg": 0,
+      "engaged": null,
+      "hinge": null,
+      "range": null,
+      "team": null,
+      "ticket": null,
+      "stage": null,
+      "fieldMs": 4201120,
+      "physicalMs": null,
+      "raw": {
+        "leaf": "b9",
+        "boot": 2,
+        "run": "SINGLE-TRIAL-002",
+        "deg": 0,
+        "direction": "return",
+        "at": 4201120
+      },
+      "receivedAt": null,
+      "storeKey": "ep-mxcs693k-n5kj2::modern#b3#i26"
+    },
+    {
+      "uid": "ev-1s-qa1fz",
+      "id": "modern#b3#i27",
+      "sourceDevice": "modern",
+      "transportBoot": 3,
+      "index": 27,
+      "sceneAt": 77,
+      "kind": "angle",
+      "leaf": "b9",
+      "run": "SINGLE-TRIAL-002",
+      "kit": null,
+      "fieldBoot": 2,
+      "count": null,
+      "direction": "return",
+      "deg": 0,
+      "engaged": null,
+      "hinge": null,
+      "range": null,
+      "team": null,
+      "ticket": null,
+      "stage": null,
+      "fieldMs": 4201300,
+      "physicalMs": null,
+      "raw": {
+        "leaf": "b9",
+        "boot": 2,
+        "run": "SINGLE-TRIAL-002",
+        "deg": 0,
+        "direction": "return",
+        "at": 4201300
+      },
+      "receivedAt": null,
+      "storeKey": "ep-mxcs693k-n5kj2::modern#b3#i27"
+    },
+    {
+      "uid": "ev-1t-n26zs",
+      "id": "modern#b3#i28",
+      "sourceDevice": "modern",
+      "transportBoot": 3,
+      "index": 28,
+      "sceneAt": 78,
+      "kind": "angle",
+      "leaf": "b9",
+      "run": "SINGLE-TRIAL-002",
+      "kit": null,
+      "fieldBoot": 2,
+      "count": null,
+      "direction": "return",
+      "deg": 0,
+      "engaged": null,
+      "hinge": null,
+      "range": null,
+      "team": null,
+      "ticket": null,
+      "stage": null,
+      "fieldMs": 4201480,
+      "physicalMs": null,
+      "raw": {
+        "leaf": "b9",
+        "boot": 2,
+        "run": "SINGLE-TRIAL-002",
+        "deg": 0,
+        "direction": "return",
+        "at": 4201480
+      },
+      "receivedAt": null,
+      "storeKey": "ep-mxcs693k-n5kj2::modern#b3#i28"
+    },
+    {
+      "uid": "ev-1u-0hzlp",
+      "id": "gap#b5#i5",
+      "sourceDevice": "gap",
+      "transportBoot": 5,
+      "index": 5,
+      "sceneAt": 79,
+      "kind": "gap",
+      "leaf": "b9",
+      "run": "SINGLE-TRIAL-002",
+      "kit": "uk2",
+      "fieldBoot": null,
+      "count": null,
+      "direction": null,
+      "deg": null,
+      "engaged": null,
+      "hinge": null,
+      "range": [
+        0.55,
+        0.72
+      ],
+      "team": null,
+      "ticket": null,
+      "stage": null,
+      "fieldMs": null,
+      "physicalMs": 4201200,
+      "raw": {
+        "kit": "uk2",
+        "leaf": "b9",
+        "run": "SINGLE-TRIAL-002",
+        "range": [
+          0.55,
+          0.72
+        ],
+        "physicalAt": 4201200
+      },
+      "receivedAt": null,
+      "storeKey": "ep-mxcs693k-n5kj2::gap#b5#i5"
+    },
+    {
+      "uid": "ev-1v-j33l6",
+      "id": "gap#b5#i6",
+      "sourceDevice": "gap",
+      "transportBoot": 5,
+      "index": 6,
+      "sceneAt": 80,
+      "kind": "gap",
+      "leaf": "b9",
+      "run": "SINGLE-TRIAL-002",
+      "kit": "uk2",
+      "fieldBoot": null,
+      "count": null,
+      "direction": null,
+      "deg": null,
+      "engaged": null,
+      "hinge": null,
+      "range": [
+        0.58,
+        0.7
+      ],
+      "team": null,
+      "ticket": null,
+      "stage": null,
+      "fieldMs": null,
+      "physicalMs": 4201400,
+      "raw": {
+        "kit": "uk2",
+        "leaf": "b9",
+        "run": "SINGLE-TRIAL-002",
+        "range": [
+          0.58,
+          0.7
+        ],
+        "physicalAt": 4201400
+      },
+      "receivedAt": null,
+      "storeKey": "ep-mxcs693k-n5kj2::gap#b5#i6"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "RV-001",
+      "group": "east",
+      "attemptId": "PAIR-TRIAL-001",
+      "trialNo": "TRIAL-001",
+      "at": "2026-12-07T04:39:02.601Z",
+      "atTick": 63,
+      "verdict": "pass",
+      "sharedCloseCredible": true,
+      "sharedReason": "两路关门开始相差 120ms ≤ 350ms，且有独立设备回读，可按同一合门事件复核干涉。",
+      "order": "a1-before-a2",
+      "range": null,
+      "stages": [
+        {
+          "leaf": "a1",
+          "mount": "安装方向 left 来自独立设备 hinge（代次 b4，scene@44）。",
+          "contactFirstEngageMs": 3100430,
+          "contactPersisted": true,
+          "rebound": [],
+          "settled": true,
+          "settleForMs": 380,
+          "gap": {
+            "range": [
+              0.52,
+              0.78
+            ],
+            "grade": "fine"
+          },
+          "finalPositionProven": true,
+          "blockers": []
+        },
+        {
+          "leaf": "a2",
+          "mount": "安装方向 right 来自独立设备 hinge（代次 b4，scene@3）。",
+          "contactFirstEngageMs": 3100630,
+          "contactPersisted": true,
+          "rebound": [],
+          "settled": true,
+          "settleForMs": 380,
+          "gap": {
+            "range": [
+              0.5,
+              0.8
+            ],
+            "grade": "fine"
+          },
+          "finalPositionProven": true,
+          "blockers": []
+        }
+      ],
+      "interference": [],
+      "reasons": [
+        "两路同事件时间可信，且各成员均以角度停稳+细门缝独立证明最终位置；合测干涉已排除。"
+      ],
+      "acceptanceTargets": [
+        "a1",
+        "a2"
+      ]
+    }
+  ],
+  "changes": [],
+  "reconciliations": [],
+  "cycleNotes": [
+    {
+      "code": "COUNT_WRAP_UINT16",
+      "leaf": "a2",
+      "at": 7,
+      "detail": "contact count 由 65535 回绕到 0（uint16 正常回绕），顺序仍以信封 index 为准。"
+    }
+  ],
+  "kit": {
+    "id": "uk2",
+    "count": 1,
+    "allocations": [
+      {
+        "segment": "paired-interference",
+        "kit": "uk2",
+        "trialNo": "TRIAL-001",
+        "attemptId": "PAIR-TRIAL-001",
+        "participants": [
+          "a1",
+          "a2"
+        ],
+        "startTick": 45,
+        "endTick": 64,
+        "durationTicks": 19
+      },
+      {
+        "segment": "single-fine-stop",
+        "kit": "uk2",
+        "leaf": "b9",
+        "trialNo": "TRIAL-002",
+        "attemptId": "SINGLE-TRIAL-002",
+        "startTick": 65,
+        "endTick": 81,
+        "durationTicks": 18
+      }
+    ]
+  },
+  "plan": {
+    "kit": {
+      "id": "uk2",
+      "count": 1,
+      "portable": true,
+      "slotStart": 20,
+      "slotEnd": 46
+    },
+    "choice": "paired",
+    "claimTick": 43,
+    "horizon": {
+      "slotStart": 20,
+      "slotEnd": 46,
+      "lateUntil": 57,
+      "freeFrom": 20
+    },
+    "segments": [
+      {
+        "key": "paired-interference",
+        "label": "东组相邻门互相干扰复验（a1+a2 同一合门序列）",
+        "kind": "paired",
+        "requires": [
+          "a1",
+          "a2"
+        ],
+        "position": "first",
+        "startTick": 43,
+        "mountStartTick": 43,
+        "mountEndTick": 47,
+        "measureStartTick": 47,
+        "endTick": 62,
+        "durationTicks": 19,
+        "mountTicks": 4,
+        "measureTicks": 15,
+        "tradeoff": "留下 a1+a2 同一合门序列的互相干扰证据；新件 b9 在本分配窗口只能拿到范围较宽的独立观测，细门稳核对排入套件释放后的接管段。",
+        "fitsKitSlot": false
+      },
+      {
+        "key": "single-fine-stop",
+        "label": "新装机 b9 单门停稳细核对（贴门缝便携装置）",
+        "kind": "single",
+        "requires": [
+          "b9"
+        ],
+        "position": "queued",
+        "startTick": 62,
+        "mountStartTick": 62,
+        "mountEndTick": 66,
+        "measureStartTick": 66,
+        "endTick": 80,
+        "durationTicks": 18,
+        "mountTicks": 4,
+        "measureTicks": 14,
+        "tradeoff": "先完整办新件 b9 的细门稳核对；原合门序列中未核验的 a2 仍须办理有明确指向（右铰链/东组/回弹 run q4）的复验。",
+        "fitsKitSlot": false
+      }
+    ],
+    "first": {
+      "key": "paired-interference",
+      "label": "东组相邻门互相干扰复验（a1+a2 同一合门序列）",
+      "kind": "paired",
+      "requires": [
+        "a1",
+        "a2"
+      ],
+      "position": "first",
+      "startTick": 43,
+      "mountStartTick": 43,
+      "mountEndTick": 47,
+      "measureStartTick": 47,
+      "endTick": 62,
+      "durationTicks": 19,
+      "mountTicks": 4,
+      "measureTicks": 15,
+      "tradeoff": "留下 a1+a2 同一合门序列的互相干扰证据；新件 b9 在本分配窗口只能拿到范围较宽的独立观测，细门稳核对排入套件释放后的接管段。",
+      "fitsKitSlot": false
+    },
+    "queued": {
+      "key": "single-fine-stop",
+      "label": "新装机 b9 单门停稳细核对（贴门缝便携装置）",
+      "kind": "single",
+      "requires": [
+        "b9"
+      ],
+      "position": "queued",
+      "startTick": 62,
+      "mountStartTick": 62,
+      "mountEndTick": 66,
+      "measureStartTick": 66,
+      "endTick": 80,
+      "durationTicks": 18,
+      "mountTicks": 4,
+      "measureTicks": 14,
+      "tradeoff": "先完整办新件 b9 的细门稳核对；原合门序列中未核验的 a2 仍须办理有明确指向（右铰链/东组/回弹 run q4）的复验。",
+      "fitsKitSlot": false
+    },
+    "takeover": {
+      "segmentKey": "single-fine-stop",
+      "kitReleasedAtTick": 62,
+      "earliestAttachTick": 62,
+      "earliestResultAtTick": 80,
+      "note": "套件 uk2 在 paired-interference 段于 scene@62 释放；接班方可在该时刻贴装并接管「新装机 b9 单门停稳细核对（贴门缝便携装置）」，预计 scene@80 出结果。"
+    },
+    "noParallel": true,
+    "overlap": null,
+    "canonical": {
+      "order": [
+        "paired-interference",
+        "single-fine-stop"
+      ],
+      "startTick": 20,
+      "endTick": 57,
+      "segments": [
+        {
+          "key": "paired-interference",
+          "label": "东组相邻门互相干扰复验（a1+a2 同一合门序列）",
+          "startTick": 20,
+          "endTick": 39,
+          "durationTicks": 19
+        },
+        {
+          "key": "single-fine-stop",
+          "label": "新装机 b9 单门停稳细核对（贴门缝便携装置）",
+          "startTick": 39,
+          "endTick": 57,
+          "durationTicks": 18
+        }
+      ],
+      "endsAtLateUntil": true,
+      "arithmetic": "20 + 19 + 18 = 57"
+    },
+    "live": {
+      "startTick": 43,
+      "serialEndTick": 80,
+      "fitsLateDeadline": false,
+      "firstFitsSlot": false,
+      "queuedAfterSlot": true
+    },
+    "consequence": "留下 a1+a2 同一合门序列的互相干扰证据；新件 b9 在本分配窗口只能拿到范围较宽的独立观测，细门稳核对排入套件释放后的接管段。"
+  },
+  "counters": {
+    "trialSeq": 2,
+    "confirmationSeq": 1
+  },
+  "audit": [
+    {
+      "seq": 1,
+      "atTick": 29,
+      "at": "2026-12-07T04:39:02.290Z",
+      "actor": "验收台",
+      "action": "replay-history",
+      "detail": "回放契约原始来件 8 条至 scene@29"
+    },
+    {
+      "seq": 2,
+      "atTick": 43,
+      "at": "2026-12-07T04:39:02.290Z",
+      "actor": "验收台",
+      "action": "adopt-signoff",
+      "detail": "认养 a1 的实物签收 h2（y2，来源 handover）；该门可独立继续用，不参与本次门号消耗。"
+    },
+    {
+      "seq": 3,
+      "atTick": 43,
+      "at": "2026-12-07T04:39:02.290Z",
+      "actor": "验收台",
+      "action": "assess-history",
+      "detail": "a2/q4 判定未完成取证：回弹+宽缝+接点先吸后断，开立有明确指向的合门复验指令。"
+    },
+    {
+      "seq": 4,
+      "atTick": 43,
+      "at": "2026-12-07T04:39:02.290Z",
+      "actor": "验收台",
+      "action": "assess-history",
+      "detail": "b9/q6 仅为初步一致，开立便携套件细门稳核对指令。"
+    },
+    {
+      "seq": 5,
+      "atTick": 43,
+      "at": "2026-12-07T04:39:02.290Z",
+      "actor": "验收台",
+      "action": "claim-handover",
+      "detail": "下一班验收组/夜班验收员·林 领取带两扇东组门的移交单；acceptPart=true，已交 a1 实物签收 h2 予以保留。"
+    },
+    {
+      "seq": 6,
+      "atTick": 43,
+      "at": "2026-12-07T04:39:02.291Z",
+      "actor": "验收台",
+      "action": "plan-kit",
+      "detail": "选择套件方案 A 合门干扰复验；首段 scene 43→62，接管段 62→80"
+    },
+    {
+      "seq": 7,
+      "atTick": 45,
+      "at": "2026-12-07T04:39:02.291Z",
+      "actor": "验收台",
+      "action": "start-paired-trial",
+      "detail": "安排东组合门实际行程试验 TRIAL-001（PAIR-TRIAL-001，脚本=clean）；目标 a2 取证，a1 为同事件参与者。"
+    },
+    {
+      "seq": 8,
+      "atTick": 44,
+      "at": "2026-12-07T04:39:02.307Z",
+      "actor": "验收台",
+      "action": "record-mount",
+      "detail": "门扇 a1 安装方向 left 经独立设备 hinge 回读（scene@44）"
+    },
+    {
+      "seq": 9,
+      "atTick": 63,
+      "at": "2026-12-07T04:39:02.599Z",
+      "actor": "验收台",
+      "action": "finish-paired-trial",
+      "detail": "PAIR-TRIAL-001 完成 18 个结果阶段；同事件可信=true；顺序=a1-before-a2"
+    },
+    {
+      "seq": 10,
+      "atTick": 63,
+      "at": "2026-12-07T04:39:02.601Z",
+      "actor": "验收台",
+      "action": "group-review",
+      "detail": "成组复核 RV-001：a1 维持实物签收 h2 的独立移交结论；本次共享事件仅用于干涉旁证，不重新签发、不消耗门号。"
+    },
+    {
+      "seq": 11,
+      "atTick": 63,
+      "at": "2026-12-07T04:39:02.601Z",
+      "actor": "验收台",
+      "action": "group-review",
+      "detail": "成组复核 RV-001 通过：a2 以本次合门序列的角度停稳+细门缝独立证明最终位置，验收成立。"
+    },
+    {
+      "seq": 12,
+      "atTick": 65,
+      "at": "2026-12-07T04:39:02.602Z",
+      "actor": "验收台",
+      "action": "start-single-fine",
+      "detail": "安排 b9 单门停稳细核对 TRIAL-002（SINGLE-TRIAL-002），占用唯一套件 uk2。"
+    },
+    {
+      "seq": 13,
+      "atTick": 80,
+      "at": "2026-12-07T04:39:02.841Z",
+      "actor": "验收台",
+      "action": "finish-single-fine",
+      "detail": "SINGLE-TRIAL-002 完成；停稳=true；门缝=0.58~0.7(fine)；accepted=true"
+    },
+    {
+      "seq": 14,
+      "atTick": 80,
+      "at": "2026-12-07T04:39:02.841Z",
+      "actor": "验收台",
+      "action": "accept-single",
+      "detail": "b9 单门停稳细核对 TRIAL-002 验收通过：安装方向来自 hinge/left；角度曲线末段稳定 660ms（阈值容差 0.2°）；门缝细测区间 0.58~0.7mm（宽 0.12）"
+    },
+    {
+      "seq": 15,
+      "atTick": 80,
+      "at": "2026-12-07T04:39:02.841Z",
+      "actor": "验收台",
+      "action": "confirm-signed-off",
+      "detail": "对已签收门 a1（h2）做重复确认 #1：领取时核对实物签收，重复确认留痕；不分配试验门号，不消耗 a2/b9 的未结束编号。"
+    }
+  ],
+  "historicalAssessment": {
+    "a2": {
+      "run": "q4",
+      "accepted": false,
+      "blockers": [
+        "CONTACT_DROPPED_BEFORE_SEAT",
+        "CONTACT_ONLY_NOT_FINAL",
+        "MATERIAL_REBOUND",
+        "WAVEFORM_NOT_SETTLED",
+        "GAP_RANGE_TOO_WIDE_FOR_FINAL"
+      ],
+      "rebound": [
+        {
+          "id": "modern#b3#i2",
+          "atMs": 24,
+          "deg": 1.2,
+          "direction": "rebound",
+          "magnitude": 1.2,
+          "threshold": 0.8,
+          "run": "q4",
+          "sourceDevice": "modern"
+        }
+      ],
+      "gap": {
+        "id": "gap#b5#i1",
+        "kit": "uk2",
+        "leaf": "a2",
+        "run": "q4",
+        "atMs": 15,
+        "range": [
+          0.4,
+          1.4
+        ],
+        "width": 1,
+        "withinDeclared": true,
+        "grade": "wide-range",
+        "sourceDevice": "gap"
+      }
+    },
+    "b9": {
+      "run": "q6",
+      "accepted": false,
+      "blockers": [
+        "INSTALL_DIRECTION_MISSING",
+        "ANGLE_GAP_INCONCLUSIVE",
+        "WAVEFORM_NOT_SETTLED"
+      ],
+      "waveformSettled": false,
+      "gap": {
+        "id": "gap#b5#i2",
+        "kit": "uk2",
+        "leaf": "b9",
+        "run": "q6",
+        "atMs": 29,
+        "range": [
+          0.6,
+          0.9
+        ],
+        "width": 0.3,
+        "withinDeclared": true,
+        "grade": "fine",
+        "sourceDevice": "gap"
+      }
+    }
+  }
+}

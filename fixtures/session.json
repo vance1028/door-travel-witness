@@ -27,6 +27,10 @@
       ],
       "observationMs": 350
     },
+    "evidence": {
+      "fineGapWidthMm": 0.3,
+      "settleEpsDeg": 0.2
+    },
     "handoff": {
       "at": 43,
       "acceptPart": true,

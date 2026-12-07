@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>防火门验收 · 本地门端与检查工单台</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">▣</span>
+      <div>
+        <h1>模拟楼层 · 门扇验收与维保移交台</h1>
+        <p class="subtitle">本地门端 + 检查工单服务　|　只接本地合成门、测量器与验收台（127.0.0.1）</p>
+      </div>
+    </div>
+    <div class="health" id="health">
+      <span class="dot dot-muted" id="health-dot"></span>
+      <span id="health-text">连接中…</span>
+      <span class="chip" id="clock-chip">scene --</span>
+      <span class="chip" id="ev-chip">证据 0</span>
+      <button class="btn btn-ghost" id="btn-refresh" type="button">刷新</button>
+      <button class="btn btn-ghost" id="btn-reset" type="button" title="清空当前工单并重新回放契约来件">重置工单</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- 移交单 -->
+    <section class="card span-2" aria-labelledby="h-handover">
+      <div class="card-head">
+        <h2 id="h-handover">① 班次移交单（领取时可见已交范围 / 设备 / 接管时刻）</h2>
+        <span class="badge badge-neutral" id="order-id">工单 --</span>
+      </div>
+      <div class="claim-row" id="claim-form">
+        <label>领取班组 <input id="claim-team" value="下一班验收组" maxlength="20" /></label>
+        <label>领取人 <input id="claim-operator" value="值班验收员" maxlength="20" /></label>
+        <button class="btn btn-primary" id="btn-claim" type="button">领取移交单（scene@43）</button>
+        <span class="hint" id="claim-state">尚未领取；契约锚点：领取 43 · 套件窗口 [20,46] · 移交截止 lateUntil=57 · 接受部分交接 acceptPart=true</span>
+      </div>
+      <div id="handover-board"></div>
+    </section>
+
+    <!-- 门扇台账 -->
+    <section class="card" aria-labelledby="h-leaves">
+      <div class="card-head"><h2 id="h-leaves">② 登记合成门扇与取证状态</h2></div>
+      <div id="leaves" class="leaf-grid"></div>
+      <div class="register-box">
+        <h3>登记新的合成门扇（新关门来件 / 新件）</h3>
+        <div class="inline-row">
+          <label>门扇编号 <input id="reg-leaf-id" placeholder="如 c7" maxlength="12" /></label>
+          <label>安装方向（可选，经 hinge 设备回读）
+            <select id="reg-hinge"><option value="">暂不提供</option><option value="left">left（左铰）</option><option value="right">right（右铰）</option></select>
+          </label>
+          <button class="btn btn-outline" id="btn-register-leaf" type="button">登记门扇</button>
+          <span id="register-result" class="result-line"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 设备 -->
+    <section class="card" aria-labelledby="h-devices">
+      <div class="card-head"><h2 id="h-devices">③ 现场设备（方向 / 顺序 / 回读来自不同设备）</h2></div>
+      <div class="table-wrap">
+        <table class="data" id="device-table">
+          <thead><tr><th>设备</th><th>模式/端口</th><th>角色</th><th>代次</th><th>对账</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="change-box">
+        <h3>换铰链（调整会影响旧证据审查与下次验收）</h3>
+        <div class="inline-row">
+          <label>门扇
+            <select id="hinge-leaf"><option value="a2">a2（东组右门）</option><option value="a1">a1（东组左门·已签收）</option><option value="b9">b9（新装机）</option></select>
+          </label>
+          <label>新方向
+            <select id="hinge-side"><option value="left">left（左铰）</option><option value="right">right（右铰）</option></select>
+          </label>
+          <label class="check"><input type="checkbox" id="hinge-restart" checked /> 重启 hinge 门盒（重用循环号）</label>
+          <button class="btn btn-warn" id="btn-hinge" type="button">办理换铰链并回证</button>
+        </div>
+        <div id="hinge-result" class="result-line"></div>
+      </div>
+    </section>
+
+    <!-- 套件决策与试验 -->
+    <section class="card span-2" aria-labelledby="h-kit">
+      <div class="card-head"><h2 id="h-kit">④ 唯一贴门缝便携装置 uk2：两个读数需求不可并行</h2></div>
+      <div class="kit-options" id="kit-options"></div>
+      <div class="action-bar">
+        <button class="btn btn-primary" id="btn-paired-clean" type="button">执行 A：a1+a2 合门干扰复验（干净序列）</button>
+        <button class="btn btn-danger" id="btn-paired-interfere" type="button">负例：合测先后干涉（回弹/双接点吸合）</button>
+        <button class="btn btn-warn" id="btn-paired-unknown" type="button">观察不知道先关哪面（仅独立证据）</button>
+        <button class="btn btn-success" id="btn-single-b9" type="button">执行 B：b9 单门停稳细核对</button>
+        <button class="btn btn-outline" id="btn-review" type="button">⑤ 成组复核（东组）</button>
+      </div>
+      <p class="hint">所有试验都经真实本地端口收发：关门命令有 id 回执与控制端 commands 留痕，尝试开始 tick 与结果阶段逐段记录。</p>
+      <div id="trial-results"></div>
+    </section>
+
+    <!-- 复核结论 -->
+    <section class="card span-2" aria-labelledby="h-review">
+      <div class="card-head"><h2 id="h-review">⑥ 成组复核结论</h2></div>
+      <div id="review-result"><p class="hint">尚未复核。执行合门试验后点击「成组复核」。</p></div>
+    </section>
+
+    <!-- 证据 / 审计 / 报告 -->
+    <section class="card span-2" aria-labelledby="h-evidence">
+      <div class="card-head">
+        <h2 id="h-evidence">⑦ 证据流 · 循环号注记 · 审计 · 报告</h2>
+        <div class="tab-row">
+          <button class="tab active" data-tab="evidence" type="button">证据</button>
+          <button class="tab" data-tab="cycles" type="button">循环/代次</button>
+          <button class="tab" data-tab="audit" type="button">审计轨迹</button>
+          <button class="tab" data-tab="report" type="button">移交报告</button>
+        </div>
+      </div>
+      <div id="tab-evidence" class="tab-panel">
+        <div class="table-wrap">
+          <table class="data compact" id="evidence-table">
+            <thead><tr><th>身份</th><th>tick</th><th>设备</th><th>kind</th><th>leaf/run</th><th>关键内容</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <div id="tab-cycles" class="tab-panel hidden"><div id="cycle-notes"></div></div>
+      <div id="tab-audit" class="tab-panel hidden"><div id="audit-list" class="audit-list"></div></div>
+      <div id="tab-report" class="tab-panel hidden">
+        <div class="report-actions"><button class="btn btn-outline" id="btn-report" type="button">生成/刷新报告</button><a class="btn btn-ghost" href="/api/report" target="_blank" rel="noreferrer">在新页打开 JSON</a></div>
+        <pre id="report-text" class="report-pre">点击「生成/刷新报告」查看完整中文移交报告。</pre>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

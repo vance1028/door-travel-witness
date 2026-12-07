@@ -7,6 +7,8 @@
   },
   "scripts": {
     "test": "node --test",
-    "fixture": "node tools/fixture.mjs"
+    "fixture": "node tools/fixture.mjs",
+    "demo": "node tools/demo.mjs",
+    "serve": "node tools/serve.mjs"
   }
 }
